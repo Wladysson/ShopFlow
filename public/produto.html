@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  Página de detalhes de um produto da loja ShopFlow.
+  Camada: Frontend (HTML).
+  Apresenta informações do produto e permite adicioná-lo ao carrinho.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Confira os detalhes, características, preço e disponibilidade dos produtos da ShopFlow."
+    />
+
+    <meta name="theme-color" content="#ffffff" />
+
+    <title>Produto | ShopFlow</title>
+
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/componentes.css" />
+    <link rel="stylesheet" href="/css/loja.css" />
+
+    <script type="module" src="/js/paginas/produto.js"></script>
+  </head>
+
+  <body>
+    <header class="cabecalho">
+      <div class="container cabecalho__conteudo">
+        <a class="cabecalho__logo" href="/" aria-label="ShopFlow - Página inicial">
+          ShopFlow<span>.</span>
+        </a>
+
+        <nav class="navegacao" aria-label="Navegação principal">
+          <a class="navegacao__link" href="/">
+            Início
+          </a>
+
+          <a class="navegacao__link" href="/#categorias">
+            Categorias
+          </a>
+
+          <a class="navegacao__link" href="/#produtos">
+            Produtos
+          </a>
+        </nav>
+
+        <div class="cabecalho__acoes">
+          <a
+            class="cabecalho__acao"
+            href="/login.html"
+            id="link-conta"
+            aria-label="Acessar minha conta"
+          >
+            Minha conta
+          </a>
+
+          <a
+            class="cabecalho__carrinho"
+            href="/carrinho.html"
+            aria-label="Visualizar carrinho de compras"
+          >
+            Carrinho
+
+            <span
+              class="carrinho__contador"
+              id="contador-carrinho"
+              aria-label="Quantidade de itens no carrinho"
+            >
+              0
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="pagina-produto container">
+      <nav class="breadcrumb" aria-label="Navegação estrutural">
+        <a href="/">Início</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#produtos">Produtos</a>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumb-produto" aria-current="page">
+          Detalhes do produto
+        </span>
+      </nav>
+
+      <section
+        class="produto-detalhe"
+        id="detalhe-produto"
+        aria-label="Informações do produto"
+        aria-live="polite"
+      >
+        <p class="estado-tela estado-tela--carregando">
+          Carregando informações do produto...
+        </p>
+      </section>
+
+      <section
+        class="produto-relacionados"
+        aria-labelledby="titulo-relacionados"
+      >
+        <div class="secao-cabecalho">
+          <div>
+            <span class="secao-cabecalho__etiqueta">
+              Continue explorando
+            </span>
+
+            <h2 id="titulo-relacionados">
+              Você também pode gostar
+            </h2>
+
+            <p>Confira outros produtos disponíveis em nossa loja.</p>
+          </div>
+        </div>
+
+        <div
+          class="produtos-lista"
+          id="lista-produtos-relacionados"
+          aria-live="polite"
+        >
+          <p class="estado-tela estado-tela--carregando">
+            Carregando produtos relacionados...
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape__conteudo">
+        <div class="rodape__marca">
+          <a class="rodape__logo" href="/">
+            ShopFlow<span>.</span>
+          </a>
+
+          <p>
+            Uma experiência de compra simples, prática e organizada.
+          </p>
+        </div>
+
+        <div class="rodape__links">
+          <h2>Institucional</h2>
+
+          <a href="/">Página inicial</a>
+          <a href="/pedidos.html">Meus pedidos</a>
+          <a href="/login.html">Minha conta</a>
+        </div>
+
+        <div class="rodape__links">
+          <h2>Atendimento</h2>
+
+          <a href="/carrinho.html">Carrinho</a>
+          <a href="/#categorias">Categorias</a>
+          <a href="/#produtos">Produtos</a>
+        </div>
+      </div>
+
+      <div class="rodape__inferior">
+        <div class="container">
+          <p>
+            &copy; <span id="ano-atual"></span> ShopFlow.
+            Todos os direitos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
