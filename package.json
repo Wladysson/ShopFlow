@@ -1,0 +1,37 @@
+{
+  "name": "shopflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicação web de comércio eletrônico desenvolvida com Node.js, Express e SQLite.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:create": "node scripts/criar-banco.js",
+    "seed": "node scripts/seed.js",
+    "db:reset": "node scripts/resetar-banco.js",
+    "db:setup": "npm run db:create && npm run seed",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^12.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "eslint": "^9.34.0",
+    "nodemon": "^3.1.10",
+    "prettier": "^3.6.2"
+  }
+}
