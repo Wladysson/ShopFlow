@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Painel administrativo da plataforma ShopFlow."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Painel administrativo | ShopFlow</title>
+
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/componentes.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+
+    <script type="module" src="/js/admin/produtos.js"></script>
+  </head>
+
+  <body>
+    <header class="cabecalho cabecalho-admin">
+      <div class="container cabecalho-conteudo">
+        <a class="logo" href="/admin/index.html" aria-label="ShopFlow - Painel administrativo">
+          ShopFlow Admin
+        </a>
+
+        <nav class="navegacao-principal" aria-label="Navegação administrativa">
+          <a href="/admin/index.html" aria-current="page">Painel</a>
+          <a href="/admin/produtos.html">Produtos</a>
+          <a href="/admin/categorias.html">Categorias</a>
+          <a href="/admin/pedidos.html">Pedidos</a>
+        </nav>
+
+        <div class="acoes-cabecalho">
+          <a href="/" target="_blank" rel="noopener noreferrer">Ver loja</a>
+          <button id="sair-admin" class="botao-texto" type="button">
+            Sair
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container conteudo-admin">
+      <section class="cabecalho-painel" aria-labelledby="titulo-painel">
+        <div>
+          <h1 id="titulo-painel">Painel administrativo</h1>
+          <p>Gerencie os principais recursos da sua loja.</p>
+        </div>
+      </section>
+
+      <div id="mensagem-admin" role="status" aria-live="polite"></div>
+
+      <section class="indicadores-admin" aria-label="Indicadores da loja">
+        <article class="cartao-indicador">
+          <h2>Produtos cadastrados</h2>
+          <strong id="total-produtos">--</strong>
+          <p>Total de produtos registrados.</p>
+        </article>
+
+        <article class="cartao-indicador">
+          <h2>Pedidos recebidos</h2>
+          <strong id="total-pedidos">--</strong>
+          <p>Total de pedidos registrados.</p>
+        </article>
+
+        <article class="cartao-indicador">
+          <h2>Pedidos pendentes</h2>
+          <strong id="pedidos-pendentes">--</strong>
+          <p>Pedidos aguardando processamento.</p>
+        </article>
+
+        <article class="cartao-indicador">
+          <h2>Usuários cadastrados</h2>
+          <strong id="total-usuarios">--</strong>
+          <p>Total de contas registradas.</p>
+        </article>
+      </section>
+
+      <section class="atalhos-admin" aria-labelledby="titulo-atalhos">
+        <h2 id="titulo-atalhos">Acesso rápido</h2>
+
+        <div class="grade-atalhos">
+          <a class="cartao-atalho" href="/admin/produtos.html">
+            <h3>Gerenciar produtos</h3>
+            <p>Consulte, cadastre e atualize os produtos da loja.</p>
+          </a>
+
+          <a class="cartao-atalho" href="/admin/categorias.html">
+            <h3>Gerenciar categorias</h3>
+            <p>Organize os produtos por categorias.</p>
+          </a>
+
+          <a class="cartao-atalho" href="/admin/pedidos.html">
+            <h3>Gerenciar pedidos</h3>
+            <p>Consulte e acompanhe os pedidos dos clientes.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="secao-admin" aria-labelledby="titulo-pedidos-recentes">
+        <div class="cabecalho-secao">
+          <h2 id="titulo-pedidos-recentes">Pedidos recentes</h2>
+          <a href="/admin/pedidos.html">Ver todos</a>
+        </div>
+
+        <div
+          id="lista-pedidos-recentes"
+          class="lista-admin"
+          aria-live="polite"
+          aria-busy="true"
+        >
+          <p class="estado-carregamento">
+            Carregando pedidos recentes...
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape-conteudo">
+        <p>
+          &copy; <span id="ano-atual"></span> ShopFlow. Área administrativa.
+        </p>
+        <a href="/">Voltar para a loja</a>
+      </div>
+    </footer>
+  </body>
+</html>
