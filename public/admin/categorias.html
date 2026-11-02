@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gerencie as categorias de produtos da loja ShopFlow."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Gerenciar categorias | ShopFlow</title>
+
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/componentes.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+
+    <script type="module" src="/js/admin/categorias.js"></script>
+  </head>
+
+  <body>
+    <header class="cabecalho cabecalho-admin">
+      <div class="container cabecalho-conteudo">
+        <a
+          class="logo"
+          href="/admin/index.html"
+          aria-label="ShopFlow - Painel administrativo"
+        >
+          ShopFlow Admin
+        </a>
+
+        <nav class="navegacao-principal" aria-label="Navegação administrativa">
+          <a href="/admin/index.html">Painel</a>
+          <a href="/admin/produtos.html">Produtos</a>
+          <a href="/admin/categorias.html" aria-current="page">Categorias</a>
+          <a href="/admin/pedidos.html">Pedidos</a>
+        </nav>
+
+        <div class="acoes-cabecalho">
+          <a href="/" target="_blank" rel="noopener noreferrer">Ver loja</a>
+          <button id="sair-admin" class="botao-texto" type="button">
+            Sair
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container conteudo-admin">
+      <nav class="breadcrumb" aria-label="Navegação estrutural">
+        <a href="/admin/index.html">Painel</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Categorias</span>
+      </nav>
+
+      <section class="secao-admin" aria-labelledby="titulo-categorias">
+        <div class="cabecalho-secao">
+          <div>
+            <h1 id="titulo-categorias">Categorias</h1>
+            <p>Organize os produtos e mantenha o catálogo estruturado.</p>
+          </div>
+        </div>
+
+        <div id="mensagem-categorias" role="status" aria-live="polite"></div>
+
+        <section class="cartao-formulario-admin" aria-labelledby="titulo-formulario-categoria">
+          <h2 id="titulo-formulario-categoria">Cadastrar categoria</h2>
+
+          <form id="form-categoria" class="formulario-admin" novalidate>
+            <div class="campo-formulario">
+              <label for="nome-categoria">Nome da categoria</label>
+              <input
+                id="nome-categoria"
+                name="nome"
+                type="text"
+                minlength="2"
+                maxlength="100"
+                placeholder="Informe o nome da categoria"
+                required
+              />
+            </div>
+
+            <div class="campo-formulario">
+              <label for="descricao-categoria">Descrição</label>
+              <textarea
+                id="descricao-categoria"
+                name="descricao"
+                rows="3"
+                maxlength="500"
+                placeholder="Descreva a categoria (opcional)"
+              ></textarea>
+            </div>
+
+            <div class="acoes-formulario-admin">
+              <button
+                id="salvar-categoria"
+                class="botao-principal"
+                type="submit"
+              >
+                Cadastrar categoria
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="secao-listagem-admin" aria-labelledby="titulo-lista-categorias">
+          <div class="cabecalho-secao">
+            <h2 id="titulo-lista-categorias">Categorias cadastradas</h2>
+          </div>
+
+          <form id="form-filtro-categorias" class="filtros-admin" novalidate>
+            <div class="campo-formulario">
+              <label for="busca-categorias">Pesquisar categoria</label>
+              <input
+                id="busca-categorias"
+                name="busca"
+                type="search"
+                maxlength="100"
+                placeholder="Digite o nome da categoria"
+              />
+            </div>
+
+            <button class="botao-secundario" type="submit">
+              Pesquisar
+            </button>
+          </form>
+
+          <div
+            id="lista-categorias-admin"
+            class="lista-admin"
+            aria-live="polite"
+            aria-busy="true"
+          >
+            <p class="estado-carregamento">
+              Carregando categorias...
+            </p>
+          </div>
+
+          <nav
+            id="paginacao-categorias"
+            class="paginacao"
+            aria-label="Paginação das categorias"
+          ></nav>
+        </section>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape-conteudo">
+        <p>
+          &copy; <span id="ano-atual"></span> ShopFlow. Área administrativa.
+        </p>
+        <a href="/">Voltar para a loja</a>
+      </div>
+    </footer>
+  </body>
+</html>
