@@ -1,0 +1,74 @@
+/*
+ * Arquivo: variables.css
+ * Camada: apresentação (CSS)
+ * Objetivo: centralizar tokens visuais para manter consistência na interface.
+ */
+
+:root {
+  /* Cores principais */
+  --cor-primaria: #2563eb;
+  --cor-primaria-hover: #1d4ed8;
+  --cor-primaria-clara: #eff6ff;
+
+  /* Cores neutras */
+  --cor-fundo: #f8fafc;
+  --cor-superficie: #ffffff;
+  --cor-superficie-secundaria: #f1f5f9;
+  --cor-borda: #e2e8f0;
+
+  /* Cores de texto */
+  --cor-texto: #1e293b;
+  --cor-texto-secundario: #64748b;
+  --cor-texto-invertido: #ffffff;
+
+  /* Cores de estado */
+  --cor-sucesso: #15803d;
+  --cor-sucesso-fundo: #f0fdf4;
+
+  --cor-aviso: #a16207;
+  --cor-aviso-fundo: #fefce8;
+
+  --cor-erro: #b91c1c;
+  --cor-erro-fundo: #fef2f2;
+
+  --cor-informacao: #1d4ed8;
+  --cor-informacao-fundo: #eff6ff;
+
+  /* Tipografia */
+  --fonte-principal:
+    Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --tamanho-texto-pequeno: 0.875rem;
+  --tamanho-texto-base: 1rem;
+  --tamanho-texto-medio: 1.125rem;
+  --tamanho-titulo-pequeno: 1.25rem;
+  --tamanho-titulo-medio: 1.75rem;
+  --tamanho-titulo-grande: 2.25rem;
+
+  /* Espaçamentos */
+  --espacamento-1: 0.25rem;
+  --espacamento-2: 0.5rem;
+  --espacamento-3: 0.75rem;
+  --espacamento-4: 1rem;
+  --espacamento-5: 1.5rem;
+  --espacamento-6: 2rem;
+  --espacamento-7: 3rem;
+  --espacamento-8: 4rem;
+
+  /* Dimensões */
+  --largura-conteudo: 1200px;
+  --altura-cabecalho: 76px;
+
+  /* Bordas e sombras */
+  --raio-pequeno: 6px;
+  --raio-medio: 10px;
+  --raio-grande: 16px;
+  --raio-circular: 999px;
+
+  --sombra-pequena: 0 1px 3px rgb(15 23 42 / 8%);
+  --sombra-media: 0 4px 12px rgb(15 23 42 / 8%);
+  --sombra-grande: 0 12px 30px rgb(15 23 42 / 10%);
+
+  /* Transições */
+  --transicao-padrao: 180ms ease;
+}
