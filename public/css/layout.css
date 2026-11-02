@@ -1,0 +1,226 @@
+/*
+ * Arquivo: layout.css
+ * Camada: apresentação (CSS)
+ * Objetivo: organizar a estrutura visual e o posicionamento das páginas.
+ */
+
+/* Containers */
+
+.container {
+  width: min(100% - 2rem, var(--largura-conteudo));
+  margin-inline: auto;
+}
+
+/* Cabeçalho */
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: var(--altura-cabecalho);
+  border-bottom: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+  box-shadow: var(--sombra-pequena);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  min-height: var(--altura-cabecalho);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-5);
+}
+
+.logo {
+  flex-shrink: 0;
+  color: var(--cor-primaria);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.logo:hover {
+  color: var(--cor-primaria-hover);
+}
+
+/* Navegação */
+
+.navegacao-principal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacamento-5);
+}
+
+.navegacao-principal a {
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 600;
+  transition: color var(--transicao-padrao);
+}
+
+.navegacao-principal a:hover,
+.navegacao-principal a[aria-current='page'] {
+  color: var(--cor-primaria);
+}
+
+/* Ações do cabeçalho */
+
+.acoes-cabecalho {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--espacamento-4);
+}
+
+.acoes-cabecalho a,
+.acoes-cabecalho button {
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 600;
+}
+
+.link-carrinho {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacamento-2);
+}
+
+.link-carrinho span {
+  display: inline-flex;
+  min-width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 5px;
+  border-radius: var(--raio-circular);
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-invertido);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Conteúdo principal */
+
+main.container {
+  padding-block: var(--espacamento-6);
+}
+
+.secao-carrinho,
+.secao-checkout,
+.secao-pedidos,
+.secao-detalhes-pedido,
+.secao-admin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-5);
+}
+
+.cabecalho-secao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-4);
+}
+
+.cabecalho-secao > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-2);
+}
+
+.cabecalho-secao p {
+  max-width: 650px;
+}
+
+/* Navegação estrutural */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacamento-2);
+  margin-bottom: var(--espacamento-5);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.breadcrumb a {
+  color: var(--cor-primaria);
+}
+
+.breadcrumb span[aria-current='page'] {
+  color: var(--cor-texto);
+}
+
+/* Rodapé */
+
+.rodape {
+  margin-top: auto;
+  border-top: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+}
+
+.rodape-conteudo {
+  display: flex;
+  min-height: 80px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-4);
+}
+
+.rodape-conteudo p,
+.rodape-conteudo a {
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+  .cabecalho-conteudo {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: var(--espacamento-3);
+  }
+
+  .navegacao-principal {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-block: var(--espacamento-2);
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 1.5rem, var(--largura-conteudo));
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .acoes-cabecalho {
+    gap: var(--espacamento-2);
+  }
+
+  .navegacao-principal {
+    gap: var(--espacamento-4);
+  }
+
+  .cabecalho-secao {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rodape-conteudo {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: var(--espacamento-4);
+  }
+
+  main.container {
+    padding-block: var(--espacamento-5);
+  }
+}
