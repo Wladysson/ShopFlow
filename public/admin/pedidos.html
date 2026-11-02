@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Consulte e gerencie os pedidos realizados na loja ShopFlow."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Gerenciar pedidos | ShopFlow</title>
+
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/componentes.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+
+    <script type="module" src="/js/admin/pedidos.js"></script>
+  </head>
+
+  <body>
+    <header class="cabecalho cabecalho-admin">
+      <div class="container cabecalho-conteudo">
+        <a
+          class="logo"
+          href="/admin/index.html"
+          aria-label="ShopFlow - Painel administrativo"
+        >
+          ShopFlow Admin
+        </a>
+
+        <nav class="navegacao-principal" aria-label="Navegação administrativa">
+          <a href="/admin/index.html">Painel</a>
+          <a href="/admin/produtos.html">Produtos</a>
+          <a href="/admin/categorias.html">Categorias</a>
+          <a href="/admin/pedidos.html" aria-current="page">Pedidos</a>
+        </nav>
+
+        <div class="acoes-cabecalho">
+          <a href="/" target="_blank" rel="noopener noreferrer">Ver loja</a>
+          <button id="sair-admin" class="botao-texto" type="button">
+            Sair
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container conteudo-admin">
+      <nav class="breadcrumb" aria-label="Navegação estrutural">
+        <a href="/admin/index.html">Painel</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Pedidos</span>
+      </nav>
+
+      <section class="secao-admin" aria-labelledby="titulo-pedidos-admin">
+        <div class="cabecalho-secao">
+          <div>
+            <h1 id="titulo-pedidos-admin">Pedidos</h1>
+            <p>Consulte e acompanhe os pedidos realizados pelos clientes.</p>
+          </div>
+        </div>
+
+        <div id="mensagem-pedidos-admin" role="status" aria-live="polite"></div>
+
+        <form id="form-filtro-pedidos" class="filtros-admin" novalidate>
+          <div class="campo-formulario">
+            <label for="busca-pedidos">Pesquisar pedido</label>
+            <input
+              id="busca-pedidos"
+              name="busca"
+              type="search"
+              maxlength="100"
+              placeholder="Informe o identificador do pedido"
+            />
+          </div>
+
+          <div class="campo-formulario">
+            <label for="filtro-status-pedidos">Situação</label>
+            <select id="filtro-status-pedidos" name="status">
+              <option value="">Todas as situações</option>
+              <option value="PENDING">Aguardando pagamento</option>
+              <option value="PAID">Pago</option>
+              <option value="PROCESSING">Em processamento</option>
+              <option value="SHIPPED">Enviado</option>
+              <option value="DELIVERED">Entregue</option>
+              <option value="CANCELLED">Cancelado</option>
+            </select>
+          </div>
+
+          <button class="botao-secundario" type="submit">
+            Filtrar pedidos
+          </button>
+        </form>
+
+        <div
+          id="lista-pedidos-admin"
+          class="lista-admin"
+          aria-live="polite"
+          aria-busy="true"
+        >
+          <p class="estado-carregamento">
+            Carregando pedidos...
+          </p>
+        </div>
+
+        <nav
+          id="paginacao-pedidos-admin"
+          class="paginacao"
+          aria-label="Paginação dos pedidos"
+        ></nav>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape-conteudo">
+        <p>
+          &copy; <span id="ano-atual"></span> ShopFlow. Área administrativa.
+        </p>
+        <a href="/">Voltar para a loja</a>
+      </div>
+    </footer>
+  </body>
+</html>
