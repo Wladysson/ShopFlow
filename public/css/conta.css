@@ -1,0 +1,291 @@
+/*
+ * Arquivo: conta.css
+ * Camada: apresentação (CSS)
+ * Objetivo: estilizar autenticação, histórico e detalhes dos pedidos dos clientes.
+ */
+
+/* Autenticação */
+
+.secao-autenticacao {
+  display: flex;
+  min-height: 65vh;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--espacamento-6);
+}
+
+.cartao-autenticacao {
+  width: min(100%, 460px);
+  padding: var(--espacamento-6);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  background-color: var(--cor-superficie);
+  box-shadow: var(--sombra-media);
+}
+
+.cartao-autenticacao-cabecalho {
+  margin-bottom: var(--espacamento-5);
+  text-align: center;
+}
+
+.cartao-autenticacao-cabecalho h1 {
+  margin-bottom: var(--espacamento-2);
+  font-size: var(--tamanho-titulo-medio);
+}
+
+.cartao-autenticacao-cabecalho p {
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.formulario-autenticacao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-4);
+}
+
+.formulario-autenticacao .botao {
+  width: 100%;
+  margin-top: var(--espacamento-2);
+}
+
+.link-autenticacao {
+  margin-top: var(--espacamento-5);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+  text-align: center;
+}
+
+.link-autenticacao a {
+  font-weight: 700;
+}
+
+/* Área da conta */
+
+.secao-conta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-5);
+}
+
+.cabecalho-conta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-4);
+}
+
+.cabecalho-conta p {
+  margin-top: var(--espacamento-1);
+}
+
+/* Filtros de pedidos */
+
+.filtros-pedidos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacamento-3);
+  padding: var(--espacamento-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.filtros-pedidos .campo-formulario {
+  min-width: 200px;
+}
+
+/* Histórico de pedidos */
+
+.lista-pedidos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-3);
+}
+
+.cartao-pedido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espacamento-4);
+  padding: var(--espacamento-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+  transition:
+    border-color var(--transicao-padrao),
+    box-shadow var(--transicao-padrao);
+}
+
+.cartao-pedido:hover {
+  border-color: var(--cor-primaria);
+  box-shadow: var(--sombra-pequena);
+}
+
+.cartao-pedido-informacoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-2);
+}
+
+.cartao-pedido-informacoes h3 {
+  font-size: var(--tamanho-texto-base);
+}
+
+.cartao-pedido-informacoes p {
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.cartao-pedido-acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-3);
+}
+
+.cartao-pedido-total {
+  color: var(--cor-texto);
+  font-weight: 800;
+}
+
+/* Detalhes do pedido */
+
+.detalhes-pedido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-5);
+}
+
+.detalhes-pedido-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-3);
+}
+
+.detalhes-pedido-cabecalho h2 {
+  font-size: var(--tamanho-titulo-pequeno);
+}
+
+.detalhes-pedido-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacamento-4);
+}
+
+.detalhes-pedido-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-2);
+  padding: var(--espacamento-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.detalhes-pedido-bloco h3 {
+  margin-bottom: var(--espacamento-1);
+  font-size: var(--tamanho-texto-base);
+}
+
+.detalhes-pedido-bloco p {
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.lista-itens-pedido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-3);
+}
+
+.item-pedido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--espacamento-4);
+  padding-block: var(--espacamento-3);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.item-pedido:last-child {
+  border-bottom: none;
+}
+
+.item-pedido-nome {
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+
+.item-pedido-descricao {
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.item-pedido-preco {
+  color: var(--cor-texto);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.resumo-pedido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-3);
+  margin-left: auto;
+  width: min(100%, 360px);
+  padding: var(--espacamento-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.resumo-pedido-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacamento-3);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.resumo-pedido-total {
+  padding-top: var(--espacamento-3);
+  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-medio);
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .cartao-autenticacao {
+    padding: var(--espacamento-4);
+  }
+
+  .cabecalho-conta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cartao-pedido {
+    grid-template-columns: 1fr;
+  }
+
+  .cartao-pedido-acoes {
+    justify-content: space-between;
+  }
+
+  .detalhes-pedido-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .item-pedido {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .item-pedido-preco {
+    grid-column: 2;
+  }
+
+  .resumo-pedido {
+    width: 100%;
+  }
+}
