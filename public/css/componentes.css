@@ -1,0 +1,438 @@
+/*
+ * Arquivo: componentes.css
+ * Camada: apresentação (CSS)
+ * Objetivo: definir componentes reutilizáveis compartilhados pelas páginas.
+ */
+
+/* Botões */
+
+.botao {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacamento-2);
+  padding: var(--espacamento-2) var(--espacamento-4);
+  border: 1px solid transparent;
+  border-radius: var(--raio-pequeno);
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  transition:
+    background-color var(--transicao-padrao),
+    border-color var(--transicao-padrao),
+    color var(--transicao-padrao),
+    box-shadow var(--transicao-padrao);
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 3px;
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.botao-principal {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-invertido);
+}
+
+.botao-principal:hover:not(:disabled) {
+  background-color: var(--cor-primaria-hover);
+  color: var(--cor-texto-invertido);
+}
+
+.botao-secundario {
+  border-color: var(--cor-borda);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+.botao-secundario:hover:not(:disabled) {
+  border-color: var(--cor-primaria);
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+}
+
+.botao-perigo {
+  background-color: var(--cor-erro);
+  color: var(--cor-texto-invertido);
+}
+
+.botao-perigo:hover:not(:disabled) {
+  background-color: #991b1b;
+  color: var(--cor-texto-invertido);
+}
+
+.botao-texto {
+  min-height: auto;
+  padding: var(--espacamento-1);
+  color: var(--cor-primaria);
+}
+
+.botao-texto:hover:not(:disabled) {
+  color: var(--cor-primaria-hover);
+  text-decoration: underline;
+}
+
+.botao-largo {
+  width: 100%;
+}
+
+/* Formulários */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-4);
+}
+
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-2);
+}
+
+.campo-formulario label,
+.rotulo-campo {
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 600;
+}
+
+.campo-obrigatorio {
+  color: var(--cor-erro);
+}
+
+.texto-ajuda {
+  color: var(--cor-texto-secundario);
+  font-size: 0.8rem;
+}
+
+.mensagem-campo {
+  color: var(--cor-erro);
+  font-size: 0.8rem;
+}
+
+.campo-formulario input[aria-invalid='true'],
+.campo-formulario select[aria-invalid='true'],
+.campo-formulario textarea[aria-invalid='true'] {
+  border-color: var(--cor-erro);
+}
+
+.grupo-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacamento-4);
+}
+
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacamento-3);
+}
+
+/* Cartões */
+
+.cartao {
+  padding: var(--espacamento-5);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+  box-shadow: var(--sombra-pequena);
+}
+
+.cartao-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-3);
+  margin-bottom: var(--espacamento-4);
+}
+
+.cartao-titulo {
+  font-size: var(--tamanho-titulo-pequeno);
+}
+
+.cartao-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-3);
+}
+
+/* Estados de interface */
+
+.estado {
+  display: flex;
+  min-height: 120px;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espacamento-5);
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto-secundario);
+  text-align: center;
+}
+
+.estado-carregamento {
+  color: var(--cor-texto-secundario);
+}
+
+.estado-vazio {
+  flex-direction: column;
+  gap: var(--espacamento-2);
+}
+
+.estado-erro {
+  border-color: var(--cor-erro);
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+}
+
+.estado-sucesso {
+  border-color: var(--cor-sucesso);
+  background-color: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+}
+
+/* Mensagens */
+
+.mensagem {
+  padding: var(--espacamento-3) var(--espacamento-4);
+  border: 1px solid transparent;
+  border-radius: var(--raio-pequeno);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.mensagem:empty {
+  display: none;
+}
+
+.mensagem-erro {
+  border-color: #fecaca;
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+}
+
+.mensagem-sucesso {
+  border-color: #bbf7d0;
+  background-color: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+}
+
+.mensagem-aviso {
+  border-color: #fde68a;
+  background-color: var(--cor-aviso-fundo);
+  color: var(--cor-aviso);
+}
+
+.mensagem-informacao {
+  border-color: #bfdbfe;
+  background-color: var(--cor-informacao-fundo);
+  color: var(--cor-informacao);
+}
+
+/* Indicadores de status */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: var(--raio-circular);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.status-ativo,
+.status-delivered,
+.status-paid {
+  background-color: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+}
+
+.status-inativo,
+.status-cancelled {
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+}
+
+.status-pending {
+  background-color: var(--cor-aviso-fundo);
+  color: var(--cor-aviso);
+}
+
+.status-processing,
+.status-shipped {
+  background-color: var(--cor-informacao-fundo);
+  color: var(--cor-informacao);
+}
+
+/* Listas e tabelas */
+
+.lista-itens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-3);
+}
+
+.item-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-3);
+  padding-block: var(--espacamento-3);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.item-lista:last-child {
+  border-bottom: none;
+}
+
+.tabela-responsiva {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  background-color: var(--cor-superficie);
+  text-align: left;
+}
+
+.tabela th,
+.tabela td {
+  padding: var(--espacamento-3) var(--espacamento-4);
+  border-bottom: 1px solid var(--cor-borda);
+  vertical-align: middle;
+}
+
+.tabela th {
+  background-color: var(--cor-superficie-secundaria);
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 700;
+}
+
+.tabela td {
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+/* Paginação */
+
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacamento-2);
+  margin-top: var(--espacamento-5);
+}
+
+.paginacao button,
+.paginacao a {
+  display: inline-flex;
+  min-width: 38px;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espacamento-2);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.paginacao button:hover:not(:disabled),
+.paginacao a:hover {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.paginacao .pagina-atual,
+.paginacao button[aria-current='page'] {
+  border-color: var(--cor-primaria);
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-invertido);
+}
+
+.paginacao button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Imagens */
+
+.imagem-produto {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--raio-pequeno);
+  background-color: var(--cor-superficie-secundaria);
+  object-fit: cover;
+}
+
+.imagem-produto-contida {
+  object-fit: contain;
+}
+
+/* Utilitários */
+
+.texto-secundario {
+  color: var(--cor-texto-secundario);
+}
+
+.texto-preco {
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-medio);
+  font-weight: 800;
+}
+
+.texto-riscado {
+  color: var(--cor-texto-secundario);
+  text-decoration: line-through;
+}
+
+.divisor {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background-color: var(--cor-borda);
+}
+
+.oculto {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .cartao {
+    padding: var(--espacamento-4);
+  }
+
+  .grupo-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes-formulario {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .acoes-formulario .botao {
+    width: 100%;
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: var(--espacamento-2);
+  }
+}
