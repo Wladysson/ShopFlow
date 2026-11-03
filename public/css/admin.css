@@ -1,0 +1,318 @@
+/*
+ * Arquivo: admin.css
+ * Camada: apresentação (CSS)
+ * Objetivo: definir a interface administrativa para indicadores, cadastros e gestão de pedidos.
+ */
+
+/* Estrutura administrativa */
+
+.layout-admin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-5);
+}
+
+.cabecalho-admin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-4);
+  padding-bottom: var(--espacamento-4);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.cabecalho-admin h1 {
+  font-size: var(--tamanho-titulo-medio);
+}
+
+.cabecalho-admin p {
+  margin-top: var(--espacamento-1);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.navegacao-admin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacamento-2);
+  padding: var(--espacamento-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.navegacao-admin a {
+  padding: var(--espacamento-2) var(--espacamento-3);
+  border-radius: var(--raio-pequeno);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 600;
+}
+
+.navegacao-admin a:hover,
+.navegacao-admin a[aria-current='page'] {
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+}
+
+/* Indicadores do painel */
+
+.grade-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacamento-4);
+}
+
+.cartao-indicador {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--espacamento-2);
+  padding: var(--espacamento-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+  box-shadow: var(--sombra-pequena);
+}
+
+.cartao-indicador span {
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 600;
+}
+
+.cartao-indicador strong {
+  color: var(--cor-texto);
+  font-size: var(--tamanho-titulo-medio);
+  line-height: 1.2;
+}
+
+/* Seções administrativas */
+
+.secao-admin-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-4);
+}
+
+.secao-admin-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-4);
+}
+
+.secao-admin-cabecalho h2 {
+  font-size: var(--tamanho-titulo-pequeno);
+}
+
+/* Filtros e pesquisa */
+
+.filtros-admin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacamento-3);
+  padding: var(--espacamento-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.filtros-admin .campo-formulario {
+  flex: 1;
+  min-width: 180px;
+}
+
+.filtros-admin .botao {
+  flex-shrink: 0;
+}
+
+/* Listagens administrativas */
+
+.lista-admin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-3);
+}
+
+.item-admin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-4);
+  padding: var(--espacamento-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.item-admin-informacoes {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--espacamento-1);
+}
+
+.item-admin-informacoes h3 {
+  font-size: var(--tamanho-texto-base);
+}
+
+.item-admin-informacoes p {
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.item-admin-acoes {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacamento-2);
+}
+
+/* Formulários administrativos */
+
+.formulario-admin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-5);
+  padding: var(--espacamento-5);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.formulario-admin h2 {
+  font-size: var(--tamanho-titulo-pequeno);
+}
+
+.formulario-admin-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacamento-3);
+  padding-top: var(--espacamento-3);
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* Detalhes e atualização de pedidos */
+
+.detalhes-pedido-admin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-5);
+}
+
+.formulario-status-pedido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacamento-3);
+  padding: var(--espacamento-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.formulario-status-pedido .campo-formulario {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Tabelas administrativas */
+
+.tabela-admin {
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.tabela-admin .tabela {
+  min-width: 650px;
+}
+
+.tabela-admin .tabela tbody tr:hover {
+  background-color: var(--cor-superficie-secundaria);
+}
+
+/* Responsividade */
+
+@media (max-width: 1000px) {
+  .grade-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .cabecalho-admin {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navegacao-admin {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .navegacao-admin a {
+    flex-shrink: 0;
+  }
+
+  .secao-admin-cabecalho {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .item-admin {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .item-admin-acoes {
+    width: 100%;
+  }
+
+  .formulario-admin-acoes {
+    flex-direction: column;
+  }
+
+  .formulario-admin-acoes .botao {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .grade-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .cartao-indicador {
+    padding: var(--espacamento-3);
+  }
+
+  .filtros-admin {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .filtros-admin .campo-formulario {
+    min-width: 0;
+  }
+
+  .filtros-admin .botao {
+    width: 100%;
+  }
+
+  .formulario-admin {
+    padding: var(--espacamento-4);
+  }
+
+  .formulario-status-pedido {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .formulario-status-pedido .campo-formulario {
+    min-width: 0;
+  }
+}
