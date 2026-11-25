@@ -114,17 +114,28 @@ async function criar(usuarioId, dados) {
     return mapearEndereco(endereco);
 }
 
-// Atualiza os dados de um endereço existente.
+// Atualiza somente os campos enviados pelo cliente.
 async function atualizar(enderecoId, dados, usuarioId) {
     const id = normalizarId(enderecoId, 'identificador do endereço');
     const idUsuario = validarUsuario(usuarioId);
 
-    obterEnderecoDoUsuario(id, idUsuario);
+    const enderecoAtual = obterEnderecoDoUsuario(id, idUsuario);
+
+    const dadosAtualizados = {
+        cep: enderecoAtual.cep,
+        logradouro: enderecoAtual.logradouro,
+        numero: enderecoAtual.numero,
+        complemento: enderecoAtual.complemento,
+        bairro: enderecoAtual.bairro,
+        cidade: enderecoAtual.cidade,
+        estado: enderecoAtual.estado,
+        ...dados,
+    };
 
     const endereco = enderecoRepository.atualizar(
         id,
         idUsuario,
-        dados,
+        dadosAtualizados,
     );
 
     return mapearEndereco(endereco);
