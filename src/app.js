@@ -36,9 +36,12 @@ import corsConfig from './config/cors.js';
 import { limiterGeral } from './config/rate-limit.js';
 
 // Middlewares globais de observabilidade e tratamento de rotas.
-import { registrarRequisicao } from './middlewares/registrar-requisicao.js';
-import { rotaNaoEncontrada } from './middlewares/rota-nao-encontrada.js';
-import { tratarErros } from './middlewares/tratar-erros.js';
+import registrarRequisicao from './middlewares/registrar-requisicao.js';
+
+import rotaNaoEncontrada from './middlewares/rota-nao-encontrada.js';
+
+import tratarErros from './middlewares/tratar-erros.js';
+
 
 // Rotas dos módulos da aplicação.
 import authRoutes from './modules/auth/auth.routes.js';

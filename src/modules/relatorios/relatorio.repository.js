@@ -19,16 +19,16 @@
 
 import database from '../../config/database.js';
 
-// Quantidade máxima de unidades em estoque considerada baixa.
-const LIMITE_ESTOQUE_BAIXO = 5;
-
-// Status que representam vendas válidas para os indicadores financeiros.
+// Status considerados válidos para os indicadores de vendas.
 const STATUS_VENDAS_VALIDAS = Object.freeze([
     'PAID',
     'PROCESSING',
     'SHIPPED',
     'DELIVERED',
 ]);
+
+// Quantidade máxima de unidades em estoque considerada baixa.
+const LIMITE_ESTOQUE_BAIXO = 5;
 
 // Consulta consolidada dos indicadores gerais do estabelecimento.
 const SQL_RESUMO = `
