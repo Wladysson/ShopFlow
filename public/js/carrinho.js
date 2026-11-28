@@ -1,10 +1,11 @@
+
 /*
  * Arquivo: carrinho.js
  * Camada: apresentação (frontend)
  * Objetivo: gerenciar os itens do carrinho e seus cálculos no navegador.
  */
 
-const CHAVE_CARRINHO = 'shopflow_carrinho';
+const CHAVE_CARRINHO = 'shopflow_carrinho'
 
 /**
  * Recupera os itens armazenados no carrinho.
@@ -12,24 +13,24 @@ const CHAVE_CARRINHO = 'shopflow_carrinho';
  * @returns {Array<Object>} Lista de itens do carrinho.
  */
 export function obterCarrinho() {
-  const carrinhoArmazenado = localStorage.getItem(CHAVE_CARRINHO);
+  const carrinhoArmazenado = localStorage.getItem(CHAVE_CARRINHO)
 
   if (!carrinhoArmazenado) {
-    return [];
+    return []
   }
 
   try {
-    const carrinho = JSON.parse(carrinhoArmazenado);
+    const carrinho = JSON.parse(carrinhoArmazenado)
 
     if (!Array.isArray(carrinho)) {
-      limparCarrinho();
-      return [];
+      limparCarrinho()
+      return []
     }
 
-    return carrinho;
+    return carrinho
   } catch {
-    limparCarrinho();
-    return [];
+    limparCarrinho()
+    return []
   }
 }
 
@@ -41,11 +42,11 @@ export function obterCarrinho() {
  */
 export function salvarCarrinho(itens) {
   if (!Array.isArray(itens)) {
-    throw new Error('O carrinho deve ser uma lista de itens.');
+    throw new Error('O carrinho deve ser uma lista de itens.')
   }
 
-  localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens));
-  window.dispatchEvent(new CustomEvent('shopflow:carrinho-atualizado'));
+  localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens))
+  window.dispatchEvent(new CustomEvent('shopflow:carrinho-atualizado'))
 }
 
 /**
@@ -58,37 +59,42 @@ export function salvarCarrinho(itens) {
  */
 export function adicionarProduto(produto, quantidade = 1) {
   if (!produto || !Number.isInteger(produto.id)) {
-    throw new Error('Produto inválido.');
+    throw new Error('Produto inválido.')
   }
 
   if (!Number.isInteger(quantidade) || quantidade <= 0) {
-    throw new Error('A quantidade deve ser um número inteiro positivo.');
+    throw new Error('A quantidade deve ser um número inteiro positivo.')
   }
 
   if (produto.status !== 'ACTIVE') {
-    throw new Error('Este produto não está disponível para compra.');
+    throw new Error('Este produto não está disponível para compra.')
   }
 
   if (!Number.isFinite(produto.preco) || produto.preco < 0) {
-    throw new Error('O preço do produto é inválido.');
+    throw new Error('O preço do produto é inválido.')
   }
 
-  const carrinho = obterCarrinho();
-  const itemExistente = carrinho.find((item) => item.produtoId === produto.id);
+  const carrinho = obterCarrinho()
+  const itemExistente = carrinho.find(
+    (item) => item.produtoId === produto.id,
+  )
 
-  const quantidadeAtual = itemExistente ? itemExistente.quantidade : 0;
-  const novaQuantidade = quantidadeAtual + quantidade;
+  const quantidadeAtual = itemExistente ? itemExistente.quantidade : 0
+  const novaQuantidade = quantidadeAtual + quantidade
 
-  if (Number.isInteger(produto.estoque) && novaQuantidade > produto.estoque) {
-    throw new Error('A quantidade solicitada excede o estoque disponível.');
+  if (
+    Number.isInteger(produto.estoque) &&
+    novaQuantidade > produto.estoque
+  ) {
+    throw new Error('A quantidade solicitada excede o estoque disponível.')
   }
 
   if (itemExistente) {
-    itemExistente.quantidade = novaQuantidade;
-    itemExistente.nome = produto.nome;
-    itemExistente.preco = produto.preco;
-    itemExistente.imagemUrl = produto.imagemUrl ?? null;
-    itemExistente.estoque = produto.estoque;
+    itemExistente.quantidade = novaQuantidade
+    itemExistente.nome = produto.nome
+    itemExistente.preco = produto.preco
+    itemExistente.imagemUrl = produto.imagemUrl ?? null
+    itemExistente.estoque = produto.estoque
   } else {
     carrinho.push({
       produtoId: produto.id,
@@ -97,12 +103,12 @@ export function adicionarProduto(produto, quantidade = 1) {
       imagemUrl: produto.imagemUrl ?? null,
       quantidade,
       estoque: produto.estoque,
-    });
+    })
   }
 
-  salvarCarrinho(carrinho);
+  salvarCarrinho(carrinho)
 
-  return carrinho;
+  return carrinho
 }
 
 /**
@@ -115,29 +121,34 @@ export function adicionarProduto(produto, quantidade = 1) {
  */
 export function atualizarQuantidade(produtoId, quantidade) {
   if (!Number.isInteger(produtoId)) {
-    throw new Error('Identificador do produto inválido.');
+    throw new Error('Identificador do produto inválido.')
   }
 
   if (!Number.isInteger(quantidade) || quantidade <= 0) {
-    throw new Error('A quantidade deve ser um número inteiro positivo.');
+    throw new Error('A quantidade deve ser um número inteiro positivo.')
   }
 
-  const carrinho = obterCarrinho();
-  const item = carrinho.find((produto) => produto.produtoId === produtoId);
+  const carrinho = obterCarrinho()
+  const item = carrinho.find(
+    (produto) => produto.produtoId === produtoId,
+  )
 
   if (!item) {
-    throw new Error('Produto não encontrado no carrinho.');
+    throw new Error('Produto não encontrado no carrinho.')
   }
 
-  if (Number.isInteger(item.estoque) && quantidade > item.estoque) {
-    throw new Error('A quantidade solicitada excede o estoque disponível.');
+  if (
+    Number.isInteger(item.estoque) &&
+    quantidade > item.estoque
+  ) {
+    throw new Error('A quantidade solicitada excede o estoque disponível.')
   }
 
-  item.quantidade = quantidade;
+  item.quantidade = quantidade
 
-  salvarCarrinho(carrinho);
+  salvarCarrinho(carrinho)
 
-  return carrinho;
+  return carrinho
 }
 
 /**
@@ -147,15 +158,15 @@ export function atualizarQuantidade(produtoId, quantidade) {
  * @returns {Array<Object>} Carrinho atualizado.
  */
 export function removerProduto(produtoId) {
-  const carrinho = obterCarrinho();
+  const carrinho = obterCarrinho()
 
   const carrinhoAtualizado = carrinho.filter(
     (item) => item.produtoId !== produtoId,
-  );
+  )
 
-  salvarCarrinho(carrinhoAtualizado);
+  salvarCarrinho(carrinhoAtualizado)
 
-  return carrinhoAtualizado;
+  return carrinhoAtualizado
 }
 
 /**
@@ -164,8 +175,8 @@ export function removerProduto(produtoId) {
  * @returns {void}
  */
 export function limparCarrinho() {
-  localStorage.removeItem(CHAVE_CARRINHO);
-  window.dispatchEvent(new CustomEvent('shopflow:carrinho-atualizado'));
+  localStorage.removeItem(CHAVE_CARRINHO)
+  window.dispatchEvent(new CustomEvent('shopflow:carrinho-atualizado'))
 }
 
 /**
@@ -175,9 +186,10 @@ export function limparCarrinho() {
  */
 export function calcularSubtotal() {
   return obterCarrinho().reduce(
-    (subtotal, item) => subtotal + item.preco * item.quantidade,
+    (subtotal, item) =>
+      subtotal + Number(item.preco) * Number(item.quantidade),
     0,
-  );
+  )
 }
 
 /**
@@ -189,7 +201,7 @@ export function calcularQuantidadeTotal() {
   return obterCarrinho().reduce(
     (total, item) => total + item.quantidade,
     0,
-  );
+  )
 }
 
 /**
@@ -198,7 +210,7 @@ export function calcularQuantidadeTotal() {
  * @returns {boolean} true quando o carrinho está vazio.
  */
 export function carrinhoVazio() {
-  return obterCarrinho().length === 0;
+  return obterCarrinho().length === 0
 }
 
 /**
@@ -209,6 +221,8 @@ export function carrinhoVazio() {
  */
 export function buscarItem(produtoId) {
   return (
-    obterCarrinho().find((item) => item.produtoId === produtoId) ?? null
-  );
+    obterCarrinho().find(
+      (item) => item.produtoId === produtoId,
+    ) ?? null
+  )
 }
