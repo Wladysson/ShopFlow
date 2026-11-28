@@ -318,6 +318,44 @@ async function excluirProduto(identificador) {
   }
 }
 
+async function carregarIndicadores() {
+  const elementosIndicadores = {
+    produtos: document.querySelector('#total-produtos'),
+    pedidos: document.querySelector('#total-pedidos'),
+    pendentes: document.querySelector('#pedidos-pendentes'),
+    usuarios: document.querySelector('#total-usuarios'),
+  };
+
+  const possuiIndicadores = Object.values(elementosIndicadores).some(
+    (elemento) => elemento !== null,
+  );
+
+  if (!possuiIndicadores) {
+    return;
+  }
+
+  try {
+    const resposta = await apiGet('/relatorios/resumo');
+    const resumo = resposta.resumo;
+
+    elementosIndicadores.produtos.textContent =
+      resumo.totalProdutos ?? 0;
+
+    elementosIndicadores.pedidos.textContent =
+      resumo.totalPedidos ?? 0;
+
+    elementosIndicadores.pendentes.textContent =
+      resumo.pedidosPendentes ?? 0;
+
+    elementosIndicadores.usuarios.textContent =
+      resumo.totalUsuarios ?? 0;
+  } catch (erro) {
+    notificarErro(
+      erro.message || 'Não foi possível carregar os indicadores.',
+    );
+  }
+}
+
 function configurarEventos() {
   elementos.formularioBusca?.addEventListener('submit', (evento) => {
     evento.preventDefault();
@@ -369,7 +407,11 @@ async function inicializar() {
     await exigirAdministrador();
     configurarEventos();
 
-    await Promise.all([carregarCategorias(), carregarProdutos()]);
+    await Promise.all([
+      carregarCategorias(),
+      carregarProdutos(),
+      carregarIndicadores(),
+    ]);
   } catch {
     window.location.href = '/login.html';
   }

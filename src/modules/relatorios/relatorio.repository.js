@@ -60,6 +60,11 @@ const SQL_RESUMO = `
 
         (
             SELECT COUNT(*)
+            FROM usuarios
+        ) AS total_usuarios,
+
+        (
+            SELECT COUNT(*)
             FROM produtos
         ) AS total_produtos,
 

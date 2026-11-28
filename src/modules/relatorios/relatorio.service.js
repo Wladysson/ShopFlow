@@ -168,6 +168,7 @@ async function obterResumo() {
         pedidosPendentes: resumo.pedidos_pendentes,
         pedidosCancelados: resumo.pedidos_cancelados,
         totalClientes: resumo.total_clientes,
+        totalUsuarios: resumo.total_usuarios,
         totalProdutos: resumo.total_produtos,
         produtosComEstoqueBaixo: resumo.produtos_estoque_baixo,
         receitaTotal: converterParaReais(resumo.receita_total_centavos),
