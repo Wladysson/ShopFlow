@@ -1,16 +1,46 @@
+
 /*
  * Arquivo: checkout.css
  * Camada: apresentação (CSS)
- * Objetivo: organizar o formulário de endereço e o resumo da finalização da compra.
+ * Objetivo: organizar a interface de finalização da compra.
  */
 
+.conteudo-checkout {
+  padding-top: var(--espacamento-5);
+  padding-bottom: var(--espacamento-6);
+}
+
 .secao-checkout {
+  display: flex;
+  flex-direction: column;
   gap: var(--espacamento-5);
 }
 
-.conteudo-checkout {
+.cabecalho-secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-2);
+}
+
+.cabecalho-secao h1 {
+  font-size: var(--tamanho-titulo-grande);
+  color: var(--cor-texto);
+}
+
+.cabecalho-secao p {
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-medio);
+}
+
+#mensagem-checkout:not(:empty) {
+  padding: var(--espacamento-3) var(--espacamento-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+}
+
+.checkout-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
   align-items: start;
   gap: var(--espacamento-5);
 }
@@ -19,45 +49,168 @@
   display: flex;
   flex-direction: column;
   gap: var(--espacamento-5);
+  min-width: 0;
   padding: var(--espacamento-5);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-medio);
   background-color: var(--cor-superficie);
+  box-shadow: var(--sombra-pequena);
 }
 
-.grupo-endereco {
+.grupo-formulario {
   display: flex;
   flex-direction: column;
   gap: var(--espacamento-4);
+  min-width: 0;
+  padding: 0;
+  border: 0;
 }
 
-.grupo-endereco h2 {
+.grupo-formulario + .grupo-formulario {
+  padding-top: var(--espacamento-5);
+  border-top: 1px solid var(--cor-borda);
+}
+
+.grupo-formulario legend {
+  width: 100%;
+  margin-bottom: var(--espacamento-3);
+  color: var(--cor-texto);
   font-size: var(--tamanho-titulo-pequeno);
+  font-weight: 700;
 }
 
-.grupo-endereco-descricao {
-  margin-top: calc(-1 * var(--espacamento-2));
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-2);
+  min-width: 0;
+}
+
+.campo-formulario label {
+  color: var(--cor-texto);
   font-size: var(--tamanho-texto-pequeno);
+  font-weight: 600;
 }
 
-.linha-endereco {
+.campo-formulario input,
+.campo-formulario select,
+.campo-formulario textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: var(--tamanho-texto-pequeno);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.campo-formulario input,
+.campo-formulario select {
+  min-height: 46px;
+}
+
+.campo-formulario textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.campo-formulario input::placeholder,
+.campo-formulario textarea::placeholder {
+  color: var(--cor-texto-secundario);
+  opacity: 0.75;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+  outline: none;
+  border-color: var(--cor-primaria, #2563eb);
+  box-shadow: 0 0 0 3px
+    var(--cor-primaria-fundo, rgba(37, 99, 235, 0.12));
+}
+
+.campos-linha {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 140px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--espacamento-4);
 }
 
-.linha-endereco-cidade {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 110px;
-  gap: var(--espacamento-4);
+.acoes-checkout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--espacamento-3);
+  padding-top: var(--espacamento-4);
+  border-top: 1px solid var(--cor-borda);
 }
+
+.botao-principal,
+.botao-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: var(--raio-pequeno);
+  font: inherit;
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.botao-principal {
+  border: 1px solid var(--cor-primaria, #2563eb);
+  background-color: var(--cor-primaria, #2563eb);
+  color: #ffffff;
+}
+
+.botao-principal:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.botao-principal:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.botao-secundario {
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+.botao-secundario:hover {
+  border-color: var(--cor-primaria, #2563eb);
+  background-color: var(--cor-superficie-secundaria, #f5f5f5);
+}
+
+.botao-principal:focus-visible,
+.botao-secundario:focus-visible {
+  outline: 3px solid var(--cor-primaria-fundo, rgba(37, 99, 235, 0.2));
+  outline-offset: 2px;
+}
+
+/* Resumo do pedido */
 
 .resumo-checkout {
   position: sticky;
-  top: calc(var(--altura-cabecalho) + var(--espacamento-4));
+  top: var(--espacamento-5);
   display: flex;
   flex-direction: column;
   gap: var(--espacamento-4);
+  min-width: 0;
   padding: var(--espacamento-5);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-medio);
@@ -66,6 +219,7 @@
 }
 
 .resumo-checkout h2 {
+  color: var(--cor-texto);
   font-size: var(--tamanho-titulo-pequeno);
 }
 
@@ -73,8 +227,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--espacamento-3);
-  max-height: 300px;
+  max-height: 340px;
   overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .item-checkout {
@@ -88,6 +243,7 @@
 }
 
 .item-checkout:last-child {
+  padding-bottom: 0;
   border-bottom: none;
 }
 
@@ -97,6 +253,8 @@
 }
 
 .item-checkout-quantidade {
+  display: block;
+  margin-top: var(--espacamento-1);
   color: var(--cor-texto-secundario);
 }
 
@@ -106,7 +264,7 @@
   white-space: nowrap;
 }
 
-.resumo-checkout-linha {
+.resumo-linha {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -115,48 +273,90 @@
   font-size: var(--tamanho-texto-pequeno);
 }
 
-.resumo-checkout-linha strong {
+.resumo-linha strong {
   color: var(--cor-texto);
+  white-space: nowrap;
 }
 
-.resumo-checkout-total {
-  padding-top: var(--espacamento-3);
+.resumo-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-3);
+  padding-top: var(--espacamento-4);
   border-top: 1px solid var(--cor-borda);
   color: var(--cor-texto);
   font-size: var(--tamanho-texto-medio);
-  font-weight: 800;
+  font-weight: 700;
 }
 
-.resumo-checkout .botao {
-  width: 100%;
+.resumo-total strong {
+  font-size: var(--tamanho-titulo-pequeno);
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .aviso-checkout {
   padding: var(--espacamento-3);
+  border: 1px solid var(--cor-borda);
   border-radius: var(--raio-pequeno);
   background-color: var(--cor-informacao-fundo);
   color: var(--cor-informacao);
-  font-size: 0.8rem;
+  font-size: var(--tamanho-texto-pequeno);
+  line-height: 1.6;
 }
 
+/* Rodapé */
+
+.rodape-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--espacamento-3);
+}
+
+/* Responsividade */
+
 @media (max-width: 900px) {
-  .conteudo-checkout {
-    grid-template-columns: 1fr;
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .resumo-checkout {
     position: static;
   }
+
+  .itens-checkout {
+    max-height: 400px;
+  }
 }
 
 @media (max-width: 600px) {
+  .conteudo-checkout {
+    padding-top: var(--espacamento-4);
+  }
+
   .formulario-checkout,
   .resumo-checkout {
     padding: var(--espacamento-4);
   }
 
-  .linha-endereco,
-  .linha-endereco-cidade {
-    grid-template-columns: 1fr;
+  .campos-linha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .acoes-checkout {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .botao-principal,
+  .botao-secundario {
+    width: 100%;
+  }
+
+  .resumo-total {
+    font-size: var(--tamanho-texto-pequeno);
   }
 }
