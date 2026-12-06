@@ -1,0 +1,162 @@
+/*
+ * Arquivo: checkout.css
+ * Camada: apresentação (CSS)
+ * Objetivo: organizar o formulário de endereço e o resumo da finalização da compra.
+ */
+
+.secao-checkout {
+  gap: var(--espacamento-5);
+}
+
+.conteudo-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: var(--espacamento-5);
+}
+
+.formulario-checkout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-5);
+  padding: var(--espacamento-5);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+}
+
+.grupo-endereco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-4);
+}
+
+.grupo-endereco h2 {
+  font-size: var(--tamanho-titulo-pequeno);
+}
+
+.grupo-endereco-descricao {
+  margin-top: calc(-1 * var(--espacamento-2));
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.linha-endereco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  gap: var(--espacamento-4);
+}
+
+.linha-endereco-cidade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: var(--espacamento-4);
+}
+
+.resumo-checkout {
+  position: sticky;
+  top: calc(var(--altura-cabecalho) + var(--espacamento-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-4);
+  padding: var(--espacamento-5);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
+  box-shadow: var(--sombra-pequena);
+}
+
+.resumo-checkout h2 {
+  font-size: var(--tamanho-titulo-pequeno);
+}
+
+.itens-checkout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-3);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.item-checkout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacamento-3);
+  padding-bottom: var(--espacamento-3);
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.item-checkout:last-child {
+  border-bottom: none;
+}
+
+.item-checkout-nome {
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+
+.item-checkout-quantidade {
+  color: var(--cor-texto-secundario);
+}
+
+.item-checkout-preco {
+  color: var(--cor-texto);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.resumo-checkout-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacamento-3);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.resumo-checkout-linha strong {
+  color: var(--cor-texto);
+}
+
+.resumo-checkout-total {
+  padding-top: var(--espacamento-3);
+  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-medio);
+  font-weight: 800;
+}
+
+.resumo-checkout .botao {
+  width: 100%;
+}
+
+.aviso-checkout {
+  padding: var(--espacamento-3);
+  border-radius: var(--raio-pequeno);
+  background-color: var(--cor-informacao-fundo);
+  color: var(--cor-informacao);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .conteudo-checkout {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo-checkout {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .formulario-checkout,
+  .resumo-checkout {
+    padding: var(--espacamento-4);
+  }
+
+  .linha-endereco,
+  .linha-endereco-cidade {
+    grid-template-columns: 1fr;
+  }
+}
