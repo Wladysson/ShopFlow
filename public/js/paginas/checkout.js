@@ -13,10 +13,8 @@ import {
 } from '../carrinho.js'
 import { formatarMoeda } from '../formatadores.js'
 import { notificarErro, notificarSucesso } from '../notificacoes.js'
-import {
-  exibirEstadoVazio,
-  exibirCarregamento,
-} from '../estado-tela.js'
+import { exibirEstadoVazio } from '../estado-tela.js'
+
 import {
   validarCampoObrigatorio,
   validarCEP,

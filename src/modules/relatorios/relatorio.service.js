@@ -26,13 +26,6 @@ import {
 
 import { converterParaReais } from '../../utils/dinheiro.js';
 
-// Status que representam vendas válidas para os indicadores financeiros.
-const STATUS_VENDAS_VALIDAS = Object.freeze([
-    'PAID',
-    'PROCESSING',
-    'SHIPPED',
-    'DELIVERED',
-]);
 
 // Status permitidos para filtrar os relatórios de vendas.
 const STATUS_PEDIDO_VALIDOS = Object.freeze([
