@@ -1,3 +1,4 @@
+
 /*
  * Arquivo: layout.css
  * Camada: apresentação (CSS)
@@ -23,7 +24,7 @@
   box-shadow: var(--sombra-pequena);
 }
 
-.cabecalho-conteudo {
+.cabecalho__conteudo {
   display: flex;
   min-height: var(--altura-cabecalho);
   align-items: center;
@@ -31,61 +32,111 @@
   gap: var(--espacamento-5);
 }
 
-.logo {
+/* Logo */
+
+.cabecalho__logo,
+.rodape__logo {
   flex-shrink: 0;
   color: var(--cor-primaria);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.05em;
+  transition: color var(--transicao-padrao);
 }
 
-.logo:hover {
+.cabecalho__logo:hover,
+.rodape__logo:hover {
   color: var(--cor-primaria-hover);
+}
+
+.cabecalho__logo span,
+.rodape__logo span {
+  color: var(--cor-texto);
 }
 
 /* Navegação */
 
-.navegacao-principal {
+.navegacao {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--espacamento-5);
 }
 
-.navegacao-principal a {
+.navegacao__link {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: var(--cor-texto-secundario);
   font-size: var(--tamanho-texto-pequeno);
   font-weight: 600;
-  transition: color var(--transicao-padrao);
+  transition:
+    color var(--transicao-padrao),
+    background-color var(--transicao-padrao);
 }
 
-.navegacao-principal a:hover,
-.navegacao-principal a[aria-current='page'] {
+.navegacao__link:hover,
+.navegacao__link--ativo {
   color: var(--cor-primaria);
+}
+
+.navegacao__link--ativo::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: var(--raio-circular);
+  background-color: var(--cor-primaria);
+  content: '';
 }
 
 /* Ações do cabeçalho */
 
-.acoes-cabecalho {
+.cabecalho__acoes {
   display: flex;
   flex-shrink: 0;
   align-items: center;
   gap: var(--espacamento-4);
 }
 
-.acoes-cabecalho a,
-.acoes-cabecalho button {
+.cabecalho__acao,
+.cabecalho__carrinho {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacamento-2);
   font-size: var(--tamanho-texto-pequeno);
   font-weight: 600;
+  transition:
+    color var(--transicao-padrao),
+    background-color var(--transicao-padrao);
 }
 
-.link-carrinho {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--espacamento-2);
+.cabecalho__acao {
+  color: var(--cor-texto-secundario);
 }
 
-.link-carrinho span {
+.cabecalho__acao:hover {
+  color: var(--cor-primaria);
+}
+
+.cabecalho__carrinho {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  color: var(--cor-texto);
+}
+
+.cabecalho__carrinho:hover {
+  border-color: var(--cor-primaria);
+  background-color: var(--cor-superficie-secundaria);
+  color: var(--cor-primaria);
+}
+
+.carrinho__contador {
   display: inline-flex;
   min-width: 22px;
   height: 22px;
@@ -160,7 +211,7 @@ main.container {
   background-color: var(--cor-superficie);
 }
 
-.rodape-conteudo {
+.rodape__conteudo {
   display: flex;
   min-height: 80px;
   align-items: center;
@@ -168,21 +219,21 @@ main.container {
   gap: var(--espacamento-4);
 }
 
-.rodape-conteudo p,
-.rodape-conteudo a {
+.rodape__conteudo p,
+.rodape__conteudo a {
   font-size: var(--tamanho-texto-pequeno);
 }
 
 /* Responsividade */
 
 @media (max-width: 900px) {
-  .cabecalho-conteudo {
+  .cabecalho__conteudo {
     flex-wrap: wrap;
     justify-content: space-between;
     padding-block: var(--espacamento-3);
   }
 
-  .navegacao-principal {
+  .navegacao {
     order: 3;
     width: 100%;
     justify-content: flex-start;
@@ -196,15 +247,15 @@ main.container {
     width: min(100% - 1.5rem, var(--largura-conteudo));
   }
 
-  .logo {
-    font-size: 1.25rem;
+  .cabecalho__logo {
+    font-size: 1.35rem;
   }
 
-  .acoes-cabecalho {
+  .cabecalho__acoes {
     gap: var(--espacamento-2);
   }
 
-  .navegacao-principal {
+  .navegacao {
     gap: var(--espacamento-4);
   }
 
@@ -213,7 +264,7 @@ main.container {
     flex-direction: column;
   }
 
-  .rodape-conteudo {
+  .rodape__conteudo {
     align-items: flex-start;
     flex-direction: column;
     justify-content: center;

@@ -8,12 +8,14 @@ import { login, obterUsuario } from '../auth.js'
 import { notificarErro } from '../notificacoes.js'
 import { validarEmail, validarCampoObrigatorio } from '../validacoes.js'
 
+
 const SELETORES = {
-  formulario: ['#formulario-login', '#login-form'],
-  email: ['#email'],
-  senha: ['#senha'],
-  botao: ['#btn-login', '[type="submit"]'],
+  formulario: '#form-login',
+  email: '#email',
+  senha: '#senha',
+  botao: '#entrar-conta',
 }
+
 
 document.addEventListener('DOMContentLoaded', inicializarPagina)
 
@@ -95,19 +97,13 @@ function atualizarBotao(carregando) {
   botao.textContent = carregando ? 'Entrando...' : 'Entrar'
 }
 
+
 /**
- * Procura o primeiro elemento existente entre os seletores.
- * @param {string[]} seletores
+ * Procura um elemento pelo seletor informado.
+ * @param {string} seletor
  * @returns {HTMLElement|null}
  */
-function obterElemento(seletores) {
-  for (const seletor of seletores) {
-    const elemento = document.querySelector(seletor)
-
-    if (elemento) {
-      return elemento
-    }
-  }
-
-  return null
+function obterElemento(seletor) {
+  return document.querySelector(seletor)
 }
+

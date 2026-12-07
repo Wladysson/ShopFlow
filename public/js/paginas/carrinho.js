@@ -8,8 +8,8 @@ import {
   obterCarrinho,
   atualizarQuantidade,
   removerProduto,
+  limparCarrinho,
   calcularSubtotal,
-  calcularQuantidadeTotal,
   carrinhoVazio,
 } from '../carrinho.js'
 import { formatarMoeda } from '../formatadores.js'
@@ -18,15 +18,15 @@ import { exibirEstadoVazio } from '../estado-tela.js'
 import { validarQuantidade } from '../validacoes.js'
 
 const SELETORES = {
-  itens: ['#itens-carrinho', '#lista-carrinho', '#carrinho-itens'],
-  subtotal: ['#subtotal', '#carrinho-subtotal'],
-  frete: ['#frete', '#carrinho-frete'],
-  total: ['#total', '#carrinho-total'],
-  quantidade: ['#quantidade-total', '#carrinho-quantidade'],
-  finalizar: ['#finalizar-compra', '[data-finalizar-compra]'],
+  itens: ['#lista-carrinho'],
+  subtotal: ['#subtotal-carrinho'],
+  frete: ['#frete-carrinho'],
+  total: ['#total-carrinho'],
+  finalizar: ['#finalizar-compra'],
+  limpar: ['#limpar-carrinho'],
 }
 
-const VALOR_FRETE = 0
+const TEXTO_FRETE = 'Calculado no checkout'
 
 document.addEventListener('DOMContentLoaded', inicializarPagina)
 
@@ -49,16 +49,16 @@ function configurarEventos() {
   const container = obterElemento(SELETORES.itens)
 
   container?.addEventListener('click', (evento) => {
-    const botao = evento.target.closest('[data-acao]')
+    const botao = evento.target.closest?.('[data-acao]')
 
     if (!botao || !container.contains(botao)) {
       return
     }
 
-    const produtoId = botao.dataset.produtoId
+    const produtoId = Number(botao.dataset.produtoId)
     const acao = botao.dataset.acao
 
-    if (!produtoId) {
+    if (!Number.isInteger(produtoId)) {
       return
     }
 
@@ -76,13 +76,27 @@ function configurarEventos() {
   })
 
   container?.addEventListener('change', (evento) => {
-    const campo = evento.target.closest('[data-quantidade-produto]')
+    const campo = evento.target.closest?.('[data-quantidade-produto]')
 
     if (!campo || !container.contains(campo)) {
       return
     }
 
-    definirQuantidade(campo.dataset.quantidadeProduto, campo.value)
+    definirQuantidade(
+      Number(campo.dataset.quantidadeProduto),
+      campo.value,
+    )
+  })
+
+  const botaoLimpar = obterElemento(SELETORES.limpar)
+
+  botaoLimpar?.addEventListener('click', () => {
+    if (carrinhoVazio()) {
+      return
+    }
+
+    limparCarrinho()
+    notificarSucesso('Carrinho limpo com sucesso.')
   })
 
   const botaoFinalizar = obterElemento(SELETORES.finalizar)
@@ -113,7 +127,7 @@ function renderizarCarrinho() {
   if (itens.length === 0) {
     exibirEstadoVazio(container, 'Seu carrinho está vazio.')
     atualizarResumo()
-    atualizarBotaoFinalizar(false)
+    atualizarBotoes(false)
     return
   }
 
@@ -126,72 +140,94 @@ function renderizarCarrinho() {
   container.replaceChildren(fragmento)
 
   atualizarResumo()
-  atualizarBotaoFinalizar(true)
+  atualizarBotoes(true)
 }
 
 /**
  * Cria o elemento visual de um item do carrinho.
- * @param {object} item
+ * @param {Object} item
  * @returns {HTMLElement}
  */
 function criarItem(item) {
   const artigo = document.createElement('article')
-  artigo.className = 'carrinho-item'
+  artigo.className = 'item-carrinho'
 
-  const imagemUrl = item.imagemUrl
+  const imagemContainer = document.createElement('div')
+  imagemContainer.className = 'item-carrinho-imagem'
 
-  if (imagemUrl) {
+  if (item.imagemUrl) {
     const imagem = document.createElement('img')
-    imagem.className = 'carrinho-item__imagem'
-    imagem.src = imagemUrl
+    imagem.src = item.imagemUrl
     imagem.alt = item.nome
     imagem.loading = 'lazy'
 
-    artigo.appendChild(imagem)
+    imagemContainer.appendChild(imagem)
   }
 
   const detalhes = document.createElement('div')
-  detalhes.className = 'carrinho-item__detalhes'
+  detalhes.className = 'item-carrinho-detalhes'
 
   const nome = document.createElement('h3')
-  nome.className = 'carrinho-item__nome'
   nome.textContent = item.nome
 
   const preco = document.createElement('p')
-  preco.className = 'carrinho-item__preco'
-  preco.textContent = formatarMoeda(Number(item.preco))
+  preco.textContent = `Preço unitário: ${formatarMoeda(Number(item.preco))}`
 
   detalhes.append(nome, preco)
 
-  const controles = document.createElement('div')
-  controles.className = 'carrinho-item__controles'
+  const acoes = document.createElement('div')
+  acoes.className = 'item-carrinho-acoes'
 
-  const diminuir = criarBotao('−', 'diminuir', item.produtoId, 'Diminuir quantidade')
+  const diminuir = criarBotao(
+    '−',
+    'diminuir',
+    item.produtoId,
+    'Diminuir quantidade',
+  )
+
+  diminuir.disabled = item.quantidade <= 1
 
   const quantidade = document.createElement('input')
   quantidade.type = 'number'
-  quantidade.className = 'carrinho-item__quantidade'
+  quantidade.className = 'item-carrinho-quantidade'
   quantidade.min = '1'
-  quantidade.max = String(item.estoque)
   quantidade.value = String(item.quantidade)
   quantidade.dataset.quantidadeProduto = item.produtoId
   quantidade.setAttribute('aria-label', `Quantidade de ${item.nome}`)
 
-  const aumentar = criarBotao('+', 'aumentar', item.produtoId, 'Aumentar quantidade')
+  if (Number.isInteger(item.estoque)) {
+    quantidade.max = String(item.estoque)
+  }
 
-  diminuir.disabled = item.quantidade <= 1
-  aumentar.disabled = item.quantidade >= item.estoque
+  const aumentar = criarBotao(
+    '+',
+    'aumentar',
+    item.produtoId,
+    'Aumentar quantidade',
+  )
 
-  const remover = criarBotao('Remover', 'remover', item.produtoId, 'Remover produto')
-  remover.className = 'carrinho-item__remover'
+  aumentar.disabled =
+    Number.isInteger(item.estoque) &&
+    item.quantidade >= item.estoque
 
-  controles.append(diminuir, quantidade, aumentar, remover)
+  const subtotal = document.createElement('p')
+  subtotal.className = 'item-carrinho-subtotal'
+  subtotal.textContent = formatarMoeda(
+    Number(item.preco) * Number(item.quantidade),
+  )
 
-  const totalItem = document.createElement('p')
-  totalItem.className = 'carrinho-item__total'
-  totalItem.textContent = formatarMoeda(Number(item.preco) * item.quantidade)
+  const remover = criarBotao(
+    'Remover',
+    'remover',
+    item.produtoId,
+    `Remover ${item.nome} do carrinho`,
+  )
 
-  artigo.append(detalhes, controles, totalItem)
+  remover.className = 'botao-texto'
+
+  acoes.append(diminuir, quantidade, aumentar, subtotal, remover)
+
+  artigo.append(imagemContainer, detalhes, acoes)
 
   return artigo
 }
@@ -210,7 +246,7 @@ function criarBotao(texto, acao, produtoId, descricao) {
   botao.type = 'button'
   botao.textContent = texto
   botao.dataset.acao = acao
-  botao.dataset.produtoId = produtoId
+  botao.dataset.produtoId = String(produtoId)
   botao.setAttribute('aria-label', descricao)
 
   return botao
@@ -218,13 +254,13 @@ function criarBotao(texto, acao, produtoId, descricao) {
 
 /**
  * Altera a quantidade de um item.
- * @param {number|string} produtoId
+ * @param {number} produtoId
  * @param {number} variacao
  * @returns {void}
  */
 function alterarQuantidade(produtoId, variacao) {
   const item = obterCarrinho().find(
-    (produto) => String(produto.produtoId) === String(produtoId),
+    (produto) => produto.produtoId === produtoId,
   )
 
   if (!item) {
@@ -236,7 +272,7 @@ function alterarQuantidade(produtoId, variacao) {
 
 /**
  * Define uma nova quantidade para um item.
- * @param {number|string} produtoId
+ * @param {number} produtoId
  * @param {number|string} quantidade
  * @returns {void}
  */
@@ -251,7 +287,6 @@ function definirQuantidade(produtoId, quantidade) {
 
   try {
     atualizarQuantidade(produtoId, valor)
-    renderizarCarrinho()
   } catch (erro) {
     notificarErro(erro.message || 'Não foi possível atualizar a quantidade.')
     renderizarCarrinho()
@@ -260,40 +295,45 @@ function definirQuantidade(produtoId, quantidade) {
 
 /**
  * Remove um produto do carrinho.
- * @param {number|string} produtoId
+ * @param {number} produtoId
  * @returns {void}
  */
 function removerItem(produtoId) {
-  removerProduto(produtoId)
-  notificarSucesso('Produto removido do carrinho.')
-  renderizarCarrinho()
+  try {
+    removerProduto(produtoId)
+    notificarSucesso('Produto removido do carrinho.')
+  } catch (erro) {
+    notificarErro(erro.message || 'Não foi possível remover o produto.')
+  }
 }
 
 /**
- * Atualiza subtotal, frete, total e quantidade de produtos.
+ * Atualiza subtotal, frete e total estimado.
  * @returns {void}
  */
 function atualizarResumo() {
   const subtotal = calcularSubtotal()
-  const frete = subtotal > 0 ? VALOR_FRETE : 0
-  const total = subtotal + frete
 
   definirTexto(SELETORES.subtotal, formatarMoeda(subtotal))
-  definirTexto(SELETORES.frete, frete === 0 ? 'Grátis' : formatarMoeda(frete))
-  definirTexto(SELETORES.total, formatarMoeda(total))
-  definirTexto(SELETORES.quantidade, String(calcularQuantidadeTotal()))
+  definirTexto(SELETORES.frete, TEXTO_FRETE)
+  definirTexto(SELETORES.total, formatarMoeda(subtotal))
 }
 
 /**
- * Atualiza a disponibilidade do botão de finalização.
+ * Atualiza a disponibilidade dos botões.
  * @param {boolean} habilitado
  * @returns {void}
  */
-function atualizarBotaoFinalizar(habilitado) {
-  const botao = obterElemento(SELETORES.finalizar)
+function atualizarBotoes(habilitado) {
+  const botaoFinalizar = obterElemento(SELETORES.finalizar)
+  const botaoLimpar = obterElemento(SELETORES.limpar)
 
-  if (botao) {
-    botao.disabled = !habilitado
+  if (botaoFinalizar) {
+    botaoFinalizar.disabled = !habilitado
+  }
+
+  if (botaoLimpar) {
+    botaoLimpar.disabled = !habilitado
   }
 }
 

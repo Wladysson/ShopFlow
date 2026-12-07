@@ -13,13 +13,14 @@ import {
   validarConfirmacaoSenha,
 } from '../validacoes.js'
 
+
 const SELETORES = {
-  formulario: ['#formulario-cadastro', '#cadastro-form'],
-  nome: ['#nome'],
-  email: ['#email'],
-  senha: ['#senha'],
-  confirmacao: ['#confirmar-senha', '#confirmacao-senha'],
-  botao: ['#btn-cadastro', '[type="submit"]'],
+  formulario: '#form-cadastro',
+  nome: '#nome',
+  email: '#email',
+  senha: '#senha',
+  confirmacao: '#confirmar-senha',
+  botao: '#criar-conta',
 }
 
 document.addEventListener('DOMContentLoaded', inicializarPagina)
@@ -139,18 +140,11 @@ function atualizarBotao(carregando) {
 }
 
 /**
- * Procura o primeiro elemento existente entre os seletores.
- * @param {string[]} seletores
+ * Procura um elemento pelo seletor informado.
+ * @param {string} seletor
  * @returns {HTMLElement|null}
  */
-function obterElemento(seletores) {
-  for (const seletor of seletores) {
-    const elemento = document.querySelector(seletor)
-
-    if (elemento) {
-      return elemento
-    }
-  }
-
-  return null
+function obterElemento(seletor) {
+  return document.querySelector(seletor)
 }
+
